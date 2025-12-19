@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI/DX研修 - 研修講座を探す</title>
+    <style>
+        /* ベーススタイル */
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+            background-color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            width: 960px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ヘッダーエリア */
+        header {
+            margin-bottom: 20px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        /* ロゴの擬似要素（アイコン代わり） */
+        .logo::before {
+            content: "CP Track"; 
+            display: inline-block;
+            font-size: 10px;
+            background: #003366;
+            color: white;
+            padding: 5px;
+            border-radius: 50%;
+            margin-right: 10px;
+            line-height: 1;
+        }
+
+        .top-nav ul {
+            display: flex;
+            gap: 10px;
+        }
+
+        .top-nav li a {
+            display: block;
+            border: 1px solid #333;
+            padding: 5px 15px;
+            font-size: 14px;
+            font-weight: bold;
+            background: #fff;
+        }
+
+        /* サブナビゲーション（グレーの帯） */
+        .sub-nav {
+            background-color: #f0f0f0; /* 背景色なしに見えますが、通常は帯になります。画像通りにするため下線のみにします */
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .sub-nav ul {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .sub-nav li a {
+            background-color: #ddd;
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            display: block;
+        }
+
+        .sub-nav li:first-child a {
+            background-color: #ccc; /* 「研修講座を探す」だけ少し濃く */
+        }
+
+        /* 検索・上部コンテンツエリア */
+        .search-section {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .search-left {
+            flex: 2;
+        }
+
+        .search-right {
+            flex: 1;
+        }
+
+        .news-ticker {
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .section-label {
+            background: #ddd;
+            padding: 2px 10px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .hot-link {
+            color: #ff3333;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .search-options {
+            margin-bottom: 15px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .search-options label {
+            margin-right: 20px;
+            cursor: pointer;
+        }
+
+        .search-box {
+            width: 100%;
+            height: 50px;
+            border: 2px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+            background: #fff;
+            box-sizing: border-box; /* パディングを含める */
+        }
+
+        .placeholder-box {
+            width: 100%;
+            height: 100%;
+            border: 2px solid #333;
+            min-height: 120px;
+        }
+
+        /* メインコンテンツ（タブとリスト） */
+        .content-area {
+            border: 2px solid #333;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ccc;
+            background-color: #fff;
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px 0;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #ddd;
+            border-right: 1px solid #fff;
+            font-size: 14px;
+        }
+
+        .tab.active {
+            background-color: #000;
+            color: #fff;
+        }
+
+        .tab-content {
+            padding: 30px;
+        }
+
+        .category-group {
+            margin-bottom: 30px;
+        }
+
+        .category-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .course-list {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .course-link {
+            font-weight: bold;
+            text-decoration: underline;
+            font-size: 16px;
+        }
+
+        /* バナーエリア */
+        .banner-area {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .banner {
+            width: 100%;
+            padding: 30px 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        .banner-black {
+            background-color: #1a1a1a;
+            color: #fff;
+        }
+
+        .banner-white {
+            background-color: #fff;
+            color: #000;
+            border: 2px solid #333;
+        }
+
+        .banner-grey {
+            background-color: #ddd;
+            color: #000;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="header-top">
+            <div class="logo">AI/DX研修</div>
+            <nav class="top-nav">
+                <ul>
+                    <li><a href="#">選ばれる理由</a></li>
+                    <li><a href="#">導入事例</a></li>
+                    <li><a href="#">会社概要</a></li>
+                    <li><a href="#">資料請求</a></li>
+                    <li><a href="#">問い合わせ</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <nav class="sub-nav">
+            <ul>
+                <li><a href="#">研修講座を探す</a></li>
+                <li><a href="#">新卒研修</a></li>
+                <li><a href="#">リスキリング研修</a></li>
+                <li><a href="#">eラーニング</a></li>
+                <li><a href="#">LMS</a></li>
+                <li><a href="#">採用支援</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="search-section">
+            <div class="search-left">
+                <div class="news-ticker">
+                    <span class="section-label">研修講座を探す</span>
+                    <span style="color: #ff3333; font-size: 12px;">注目最新講座 ｜</span>
+                    <a href="#" class="hot-link">▷RAG講座</a>
+                    <a href="#" class="hot-link">▷AIエージェント講座</a>
+                </div>
+                
+                <div class="search-options">
+                    <label><input type="checkbox">集合研修</label>
+                    <label><input type="checkbox">eラーニング講座</label>
+                </div>
+
+                <input type="text" class="search-box" placeholder="検索窓" style="text-align: center;">
+            </div>
+            
+            <div class="search-right">
+                <div class="placeholder-box"></div>
+            </div>
+        </section>
+
+        <section class="content-area">
+            <div class="tabs">
+                <div class="tab active">領域別</div>
+                <div class="tab">対象別</div>
+                <div class="tab">目的別</div>
+                <div class="tab">職種別</div>
+                <div class="tab">デジタルスキル標準</div>
+            </div>
+
+            <div class="tab-content">
+                <div class="category-group">
+                    <div class="category-title">■プログラミング</div>
+                    <div class="course-list">
+                        <a href="#" class="course-link">Java基礎</a>
+                        <a href="#" class="course-link">Java基礎</a>
+                        <a href="#" class="course-link">Java基礎</a>
+                        <a href="#" class="course-link">Java基礎</a>
+                    </div>
+                </div>
+
+                <div class="category-group">
+                    <div class="category-title">■データ</div>
+                    <div class="course-list">
+                        <a href="#" class="course-link">データアナリティクス</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="banner-area">
+            <div class="banner banner-black">
+                生成AI研修　特集！
+            </div>
+            <div class="banner banner-white">
+                学習パスが分かる！<br>
+                研修コースマップはこちら
+            </div>
+            <div class="banner banner-grey">
+                公開講座受付中
+            </div>
+            <div class="banner banner-white">
+                デジタルスキル標準<br>
+                への対応について
+            </div>
+        </section>
+    </main>
+</div>
+
+</body>
+</html>
